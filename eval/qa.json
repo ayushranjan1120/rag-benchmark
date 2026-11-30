@@ -1,0 +1,12 @@
+[
+ {"id":"q1","hop":1,"area":"healthcare","q":"What is the INR target range for atrial fibrillation under SOP-114?","gt":["2.0 to 3.0"]},
+ {"id":"q2","hop":1,"area":"tax_kyc","q":"What is the annual threshold for TDS deduction under Section 194J?","gt":["30,000"]},
+ {"id":"q3","hop":1,"area":"grc","q":"What is the severity tier of Control AC-310?","gt":["Critical"]},
+ {"id":"q4","hop":1,"area":"tax_kyc","q":"Within how many days must an STR be filed with FIU-IND?","gt":["7 days"]},
+ {"id":"q5","hop":2,"area":"healthcare","q":"By how much must the Warfarin dose be reduced when co-administered with the drug that is a Tier 1 antiarrhythmic in FRM-22?","gt":["30 percent","Amiodarone"]},
+ {"id":"q6","hop":2,"area":"healthcare","q":"Who chairs the committee that reviews the formulary listing Warfarin as Tier 1?","gt":["Asha Verma"]},
+ {"id":"q7","hop":2,"area":"grc","q":"Who chairs the committee that receives escalations of the out-of-policy gap at CloudPay Ltd?","gt":["Neha Kapoor"]},
+ {"id":"q8","hop":2,"area":"tax_kyc","q":"Which return form relates to Section 194J deductions and what fee applies for delay under Section 234E?","gt":["26Q","200 per day"]},
+ {"id":"q9","hop":3,"area":"grc","q":"The control that tests the offboarding requirement of VRP-04 has what severity, and who owns the committee that reviews Critical gaps?","gt":["Critical","Neha Kapoor"]},
+ {"id":"q10","hop":2,"area":"healthcare","q":"Which policy forbids AI from personalised prescribing, and which officer owns breach response?","gt":["PRIV-09","Meera Iyer"]}
+]

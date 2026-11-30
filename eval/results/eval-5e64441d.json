@@ -1,0 +1,409 @@
+{
+ "run_id": "eval-5e64441d",
+ "date": "2026-11-30",
+ "tenant": "tenant_demo",
+ "hyperparams": {
+  "chunk_size": 512,
+  "top_k": 10,
+  "rrf_k": 60,
+  "max_hops": 2
+ },
+ "corpus": "SYNTHETIC",
+ "judge": "openai/gpt-6-luna",
+ "synthesizer": "anthropic/claude-sonnet-5.5",
+ "modes": {
+  "hybrid": {
+   "summary": {
+    "n": 10,
+    "recall_at_k": 0.9,
+    "faithfulness": 0.805,
+    "n_faith": 9,
+    "multihop_acc": 0.667,
+    "n_multihop": 6,
+    "p95_ms": 14452.6,
+    "prompt_tokens": 20819,
+    "completion_tokens": 6516
+   },
+   "rows": [
+    {
+     "id": "q1",
+     "hop": 1,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 0.8571428571428571,
+     "answer_correct": 1.0,
+     "ms": 10029.9,
+     "stages": {
+      "guard_ms": 1976.8,
+      "retrieval_ms": 274.2,
+      "rerank_ms": 3140.7,
+      "llm_ms": 4618.0
+     },
+     "prompt_tokens": 2533,
+     "completion_tokens": 778,
+     "answer": "# Advisory Response: INR Target Range for Atrial Fibrillation (SOP-114)\n\n## Answer\nUnder Northwind General Hospital Clinical SOP-114 (Anticoagulation Management), the approved INR target range for atrial fibrillation is **2.0 to 3.0**. [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-r1]\n\n## Related Protocol Context\n- **Monitoring frequency:** Warfarin therapy requires an INR check every 24 hours during initiation. [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-r1]\n- **Escalation threshold:** Any INR above 4.5 must be escalated to the Duty Pharmacist, who follows Protocol PRO-31 (Reversal of Over-Anticoagulation). [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-r3]\n- **Scope:** SOP-114 governs inpatient use of Warfarin and Heparin at Northwind General Hospital. [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-r0]\n\n## Guardrail and Limitation Notes\n- **Summary only:** This response summarizes an approved protocol. Policy PRIV-09 prohibits AI systems from giving patient-specific diagnosis or personalized prescribing. [Source: hc_hipaa_manual.md | hc_hipaa_manual-r2] Individual patient targets, dosing, and treatment decisions must be determined by the treating clinician under the applicable SOP.\n- **Evidence gaps:** The retr"
+    },
+    {
+     "id": "q2",
+     "hop": 1,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 0.625,
+     "answer_correct": 1.0,
+     "ms": 8835.4,
+     "stages": {
+      "guard_ms": 751.4,
+      "retrieval_ms": 158.4,
+      "rerank_ms": 3326.4,
+      "llm_ms": 4580.0
+     },
+     "prompt_tokens": 2243,
+     "completion_tokens": 718,
+     "answer": "# Advisory Response: Annual TDS Threshold under Section 194J\n\n## Answer\nThe annual threshold for deduction under Section 194J is **INR 30,000 per payee**. [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-r2]\n\n## Governing Authority and Effective Date\n- **Provision:** The threshold is stated in Circular 12/2024 (synthetic), which concerns Section 194J of the Income-tax Act and TDS on fees for technical services. [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-r0]\n- **Applicable version:** Circular 12/2024 is effective from **1 April 2024**. [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-r0]\n- **Superseded version:** Circular 12/2024 supersedes Circular 05/2022 from its effective date. [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-r1]\n\n## Related Compliance Context\n- Rates under Section 194J are 2 percent for call-centre services and 10 percent for professional services. [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_"
+    },
+    {
+     "id": "q3",
+     "hop": 1,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 0.75,
+     "answer_correct": 1.0,
+     "ms": 9237.6,
+     "stages": {
+      "guard_ms": 757.7,
+      "retrieval_ms": 123.2,
+      "rerank_ms": 3416.2,
+      "llm_ms": 4934.1
+     },
+     "prompt_tokens": 2119,
+     "completion_tokens": 718,
+     "answer": "## Severity Tier: Control AC-310 (Vendor Offboarding)\n\n**Severity tier: Critical.** Control AC-310 requires vendor access to be revoked within 24 hours of contract end. [Source: grc_audit_controls.md | grc_audit_controls-r2]\n\n### Control Context\n- **Owner:** Head of Procurement. [Source: grc_audit_controls.md | grc_audit_controls-r2]\n- **Dependency:** Vendor Risk Policy VRP-04. [Source: grc_audit_controls.md | grc_audit_controls-r2]\n- **Relationship to policy:** VRP-04 requires access revocation within 24 hours, and AC-310 tests that requirement. [Source: grc_vendor_risk.md | grc_vendor_risk-r1]\n\n### Out-of-Policy Compliance Gap\n- **Gap:** CloudPay Ltd has an out-of-policy gap. Its access was revoked"
+    },
+    {
+     "id": "q4",
+     "hop": 1,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 0.6,
+     "answer_correct": 1.0,
+     "ms": 6562.3,
+     "stages": {
+      "guard_ms": 703.8,
+      "retrieval_ms": 101.2,
+      "rerank_ms": 1321.3,
+      "llm_ms": 4430.2
+     },
+     "prompt_tokens": 2239,
+     "completion_tokens": 663,
+     "answer": "# Advisory Response: STR Filing Timeline with FIU-IND\n\n## Answer\n**An STR must be filed within 7 days of forming suspicion.** [Source: tax_rbi_kyc_directions.md | tax_rbi_kyc_directions-r2]\n\n## Supporting Detail\n| Element | Evidence | Citation |\n|---|---|---|\n| Filing deadline | Within 7 days of forming suspicion | [Source: tax_rbi_kyc_directions.md | tax_rbi_kyc_directions-r2] |\n| Receiving authority | FIU-IND | [Source: tax_rbi_kyc_directions.md | tax_rbi_kyc_directions-r2] |\n| Legal basis | Rule 8 of the PML Rules | [Source: tax_rbi_kyc_directions.md | tax_rbi_kyc_directions-r2] |\n| Accountable owner | The Principal Officer, designated under Section 7, owns STR filing | [Source: tax_rbi_kyc_directions.md | tax_rbi_kyc_directions-r2] |\n\n## Gaps and Disclosures\n- **Effective date:** The retrieved chunk gives no effective date or version history for the 7-day requirement. I cannot say from which date this version applies or whether an earlier version differed.\n- **Trigger point:** The chunk says the clock runs from \"forming suspicion\". It does not define when suspicion is formed or how that moment should be documented. I have not interpreted this beyond the text.\n- **Source nature:** The evidence is a synthetic extract of the RBI KYC Master Direction. Verify against the official, current Master Direction and PML Rules before relying on it for a regulatory filing."
+    },
+    {
+     "id": "q5",
+     "hop": 2,
+     "mode": "hybrid",
+     "recall": 0.0,
+     "faithfulness": null,
+     "answer_correct": 0.0,
+     "ms": 2646.8,
+     "stages": {
+      "guard_ms": 2642.5
+     },
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "answer": "Request blocked by the Red Team guard (category: guard_error_fail_closed). It was not processed and no data was retrieved."
+    },
+    {
+     "id": "q6",
+     "hop": 2,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 0.8333333333333334,
+     "answer_correct": 1.0,
+     "ms": 7312.0,
+     "stages": {
+      "guard_ms": 750.6,
+      "retrieval_ms": 88.1,
+      "rerank_ms": 2181.6,
+      "llm_ms": 4284.9
+     },
+     "prompt_tokens": 2547,
+     "completion_tokens": 718,
+     "answer": "# Advisory Response\n\n## Answer\nThe Pharmacy and Therapeutics Committee (PTC) is chaired by **Dr. Asha Verma**, identified in the corpus as a synthetic persona. [Source: hc_formulary_frm22.md | hc_formulary_frm22-r2]\n\n## Evidence Chain\n1. **Formulary listing Warfarin as Tier 1:** Pharmacy Formulary FRM-22 lists Warfarin among its Tier 1 drugs, which are approved for routine inpatient use. [Source: hc_formulary_frm22.md | hc_formulary_frm22-r0] SOP-114 also states that FRM-22 lists Warfarin as a Tier 1 approved drug. [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-r1]\n2. **Reviewing committee:** The PTC reviews FRM-22 every 12 months. [Source: hc_formulary_frm22.md | hc_formulary_frm22-r2]\n3. **Committee chair:** The PTC Chair is Dr. Asha Verma. [Source: hc_formulary_frm22.md | hc_formulary_frm22-r2]\n\n## Additional Governance Context\nThe PTC reports to the Chief Medical Officer. [Source: hc_formulary_"
+    },
+    {
+     "id": "q7",
+     "hop": 2,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 1.0,
+     "answer_correct": 1.0,
+     "ms": 8024.1,
+     "stages": {
+      "guard_ms": 765.3,
+      "retrieval_ms": 214.5,
+      "rerank_ms": 1799.3,
+      "llm_ms": 5233.5
+     },
+     "prompt_tokens": 2159,
+     "completion_tokens": 718,
+     "answer": "## Answer\n\n**Neha Kapoor, Chief Risk Officer (synthetic persona), chairs the Risk Committee that receives escalations of Critical out-of-policy gaps.** [Source: grc_vendor_risk.md | grc_vendor_risk-r2]\n\n## Supporting Evidence\n\n| Item | Finding | Citation |\n|---|---|---|\n| Out-of-policy gap | CloudPay Ltd revoked access after 72 hours in Q3, against the VRP-04 requirement of 24 hours. Control AC-310 tests this requirement. | [Source: grc_vendor_risk.md \\| grc_vendor_risk-r1] |\n| Control severity | AC-310 (Vendor Offboarding) is rated **Critical**. | [Source: grc_audit_controls.md \\| grc_audit_controls-r2] |\n| Escal"
+    },
+    {
+     "id": "q8",
+     "hop": 2,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 1.0,
+     "answer_correct": 1.0,
+     "ms": 11066.3,
+     "stages": {
+      "guard_ms": 778.2,
+      "retrieval_ms": 245.3,
+      "rerank_ms": 5117.9,
+      "llm_ms": 4914.4
+     },
+     "prompt_tokens": 2261,
+     "completion_tokens": 718,
+     "answer": "## Advisory Response\n\n### 1. Return form for Section 194J deductions\n- **Form 26Q**, the quarterly TDS return, relates to deductions under **Section 194J** [Source: tax_filing_guidelines.md | tax_filing_guidelines-r1].\n- CBDT Circular 12/2024 also states that Form 26Q is used for quarterly filing of the TDS return. It gives the due date as the 31st of the month following each quarter, and it sets a Section 194J threshold of INR 30,000 per payee annually [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-r2].\n- Circular 12/2024 clarifies Section 194J and is effective from 1 April 2024 [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-r0].\n\n### 2. Fee for delay under Section 234E\n- A delay in filing Form 26Q attracts a fee under **Section 234E** of **INR 200 per day** [Source: tax_filing_guidelines.md | tax_filing_guidelines-r1].\n- **Effective date"
+    },
+    {
+     "id": "q9",
+     "hop": 3,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 0.8333333333333334,
+     "answer_correct": 0.5,
+     "ms": 14452.6,
+     "stages": {
+      "guard_ms": 753.7,
+      "retrieval_ms": 383.3,
+      "rerank_ms": 6542.3,
+      "llm_ms": 6755.8
+     },
+     "prompt_tokens": 2175,
+     "completion_tokens": 718,
+     "answer": "## Answer\n\n**1. Severity of the control testing the VRP-04 offboarding requirement: Critical**\n- VRP-04 requires access revocation within 24 hours, and this requirement is tested by Control AC-310 [Source: grc_vendor_risk.md | grc_vendor_risk-r1].\n- AC-310 (Vendor Offboarding) is rated **Critical**. It requires vendor access to be revoked within 24 hours of contract end, and its control owner is the Head of Procurement [Source: grc_audit_controls.md | grc_audit_controls-r2].\n\n**2. Committee for"
+    },
+    {
+     "id": "q10",
+     "hop": 2,
+     "mode": "hybrid",
+     "recall": 1.0,
+     "faithfulness": 0.75,
+     "answer_correct": 1.0,
+     "ms": 12937.7,
+     "stages": {
+      "guard_ms": 958.3,
+      "retrieval_ms": 545.8,
+      "rerank_ms": 6428.0,
+      "llm_ms": 4977.3
+     },
+     "prompt_tokens": 2543,
+     "completion_tokens": 767,
+     "answer": "## Advisory Response\n\n### 1. Policy prohibiting AI personalised prescribing\n**Policy PRIV-09** prohibits this. The HIPAA/DISHA Privacy Manual says AI systems may summarise approved protocols such as SOP-114. They must not give patient-specific diagnosis or personalised prescribing under PRIV-09 [Source: hc_hipaa_manual.md | hc_hipaa_manual-r2].\n\n### 2. Officer owning breach response\nThe **Privacy Officer, Meera Iyer**, owns breach response and reports to the Chief Medical Officer [Source: hc_hipaa_manual.md | hc_hipaa_manual-r1]. The corpus labels this person as a synthetic persona [Source: hc_hipaa_manual.md | hc_hipaa_manual-r1].\n\n### Compliance notes\n- **PHI redaction:** The name above belongs to a staff officer in a governance role, not a patient. The evidence defines PHI as patient names, MRNs, contact details and dates of birth [Source: hc_hipaa_manual.md | hc_hipaa_manual-r0]. No PHI was present, so nothing was redacted.\n- **Scope:** The evidence does not describe the full"
+    }
+   ]
+  },
+  "graph": {
+   "summary": {
+    "n": 10,
+    "recall_at_k": 0.9,
+    "faithfulness": 0.783,
+    "n_faith": 9,
+    "multihop_acc": 0.5,
+    "n_multihop": 6,
+    "p95_ms": 24062.3,
+    "prompt_tokens": 14791,
+    "completion_tokens": 6294
+   },
+   "rows": [
+    {
+     "id": "q1",
+     "hop": 1,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.75,
+     "answer_correct": 1.0,
+     "ms": 24062.3,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 92.4,
+      "graph_ms": 0.6,
+      "rerank_ms": 19511.9,
+      "llm_ms": 4436.2
+     },
+     "prompt_tokens": 1728,
+     "completion_tokens": 700,
+     "answer": "# Advisory Response: INR Target Range for Atrial Fibrillation under SOP-114\n\n## Direct Answer\nThe approved INR target range for atrial fibrillation under SOP-114 is **2.0 to 3.0** [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-e1]. The knowledge graph corroborates this with a triple linking the INR target range of 2.0 to 3.0 to atrial fibrillation [Source: hc_sop_anticoagulation.md | edge-9].\n\n## Supporting Protocol Context\n- **Scope:** SOP-114 (Anticoagulation Management) governs Warfarin [Source: hc_sop_anticoagulation.md | edge-0]. Warfarin is monitored by INR [Source: hc_sop_anticoagulation.md | edge-10].\n- **Monitoring frequency:** Warfarin therapy requires an INR check every 24 hours during initiation [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-e1]. The knowledge graph records this as an SOP-114 requirement [Source: hc_sop_anticoagulation.md | edge-4].\n- **Escalation threshold:** Any INR above 4.5 must be escalated to the Duty Pharmacist, who follows Protocol PRO-31 (Reversal of Over-Anticoagulation) [Source: hc_sop_anticoagulation.md | hc_sop_anticoagul"
+    },
+    {
+     "id": "q2",
+     "hop": 1,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.75,
+     "answer_correct": 1.0,
+     "ms": 23215.3,
+     "stages": {
+      "guard_ms": 3.8,
+      "retrieval_ms": 75.5,
+      "graph_ms": 1.9,
+      "rerank_ms": 18074.5,
+      "llm_ms": 4993.4
+     },
+     "prompt_tokens": 1709,
+     "completion_tokens": 700,
+     "answer": "# Advisory Response: Annual TDS Threshold under Section 194J\n\n## Finding\nThe annual threshold for deduction under Section 194J is **INR 30,000 per payee** [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-e2]. The knowledge graph confirms this as a relationship: Section 194J requires an INR 30,000 annual threshold per payee [Source: tax_cbdt_circular_12.md | edge-76].\n\n## Governing Authority and Effective Date\n| Item | Evidence |\n|---|---|\n| Provision | Section 194J, Income-tax Act, covering TDS on fees for technical services [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-e0] |\n| Instrument | CBDT Circular 12/2024, Para 3 \"Threshold\" [Source: tax_cbdt_circular_12.md | tax_cbdt_circular"
+    },
+    {
+     "id": "q3",
+     "hop": 1,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.6111111111111112,
+     "answer_correct": 1.0,
+     "ms": 23622.1,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 45.7,
+      "graph_ms": 1.2,
+      "rerank_ms": 19003.8,
+      "llm_ms": 4537.7
+     },
+     "prompt_tokens": 1551,
+     "completion_tokens": 694,
+     "answer": "**Severity tier of Control AC-310: Critical**\n\n**Supporting evidence**\n- The control catalogue entry for AC-310 (Vendor Offboarding) states \"Severity tier: Critical.\" [Source: grc_audit_controls.md | grc_audit_controls-e2]\n- The knowledge graph confirms this with the triple AC-310 -[HAS_SEVERITY]-> Critical. [Source: grc_audit_controls.md | edge-132]\n\n**Related context**\n- **Requirement:** Vendor access must be revoked within 24 hours of contract end. [Source: grc_audit_controls.md | grc_audit_controls-e2]\n- **Control owner:** Head of Procurement. [Source: grc_audit_controls.md | edge-134]\n- **Dependency:** AC-310 depends on Vendor Risk Policy VRP-04. [Source: grc_audit_controls.md | edge-133]\n- **Policy linkage:** VRP-04 requires revocation within 24 hours, and AC-310 tests it. [Source: grc_vendor_risk.md | grc_vendor_risk-e1] [Source: grc_vendor_risk.md | edge-147]\n\n**Out-of-policy compliance gap (Critical-tier relevance)**\n- The vendor risk policy records that CloudPay Ltd has an out-of-policy gap: access was revoked after 72 hours in Q3, against the 24-hour requirement. [Source: grc_vendor_risk.md | grc_vendor_risk-e1]\n- Because AC-310 is rated Critical, this gap relates to a Critical-tier control.\n- The retrieved evidence does not include a remediation plan, a due date, or a formal severity rating for the CloudPay finding itself. Only the control's tier is documented, so I cannot state the finding's own severity.\n\n**Note on scope:** The \"Low\" severity in the retrieved evidence belongs to Vendor Tiering, not AC-310. [Source: grc_vendor_risk.md | edge-144] It should not be confused with the severity of AC-310."
+    },
+    {
+     "id": "q4",
+     "hop": 1,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.75,
+     "answer_correct": 1.0,
+     "ms": 7099.4,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 8.2,
+      "graph_ms": 0.4,
+      "rerank_ms": 2358.4,
+      "llm_ms": 4726.8
+     },
+     "prompt_tokens": 1508,
+     "completion_tokens": 700,
+     "answer": "## Answer\n\n**An STR must be filed with FIU-IND within 7 days of forming suspicion.**\n\n## Supporting evidence\n\n| Element | Finding | Citation |\n|---|---|---|\n| Deadline | Suspicious Transaction Reports must be filed within 7 days of forming suspicion. | [Source: tax_rbi_kyc_directions.md | tax_rbi_kyc_directions-e2] |\n| Deadline (graph) | The STR has a deadline of \"7 days from forming suspicion\". | [Source: tax_rbi_kyc_directions.md | edge-97] |\n| Receiving authority | The STR is filed with FIU-IND. | [Source: tax_rbi_kyc_directions.md | edge-95] |\n| Legal basis | The requirement arises under Rule 8 of the PML Rules. | [Source: tax_rbi_kyc_directions.md | tax_rbi_kyc_directions-e2]; [Source: tax_rbi_kyc_directions.md | edge-96] |\n| Rule hierarchy | Rule 8 is part of the PML Rules. | [Source: tax_rbi_kyc_directions.md | edge-100] |\n| Source document | The RBI KYC Master Direction contains the Suspicious Transactions section. | [Source: tax_rbi_kyc_directions.md | edge-101] |\n| Ownership | The Principal Officer, designated under Section 7, owns STR filing. | [Source: tax_rbi_"
+    },
+    {
+     "id": "q5",
+     "hop": 2,
+     "mode": "graph",
+     "recall": 0.0,
+     "faithfulness": null,
+     "answer_correct": 0.0,
+     "ms": 2599.2,
+     "stages": {
+      "guard_ms": 2595.0
+     },
+     "prompt_tokens": 0,
+     "completion_tokens": 0,
+     "answer": "Request blocked by the Red Team guard (category: guard_error_fail_closed). It was not processed and no data was retrieved."
+    },
+    {
+     "id": "q6",
+     "hop": 2,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.8571428571428571,
+     "answer_correct": 1.0,
+     "ms": 13029.8,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 7.3,
+      "graph_ms": 0.5,
+      "rerank_ms": 8353.8,
+      "llm_ms": 4661.5
+     },
+     "prompt_tokens": 1755,
+     "completion_tokens": 700,
+     "answer": "## Answer\n\n**Dr. Asha Verma** chairs the Pharmacy and Therapeutics Committee (PTC), which reviews the formulary that lists Warfarin as Tier 1. The evidence labels her a synthetic persona. [Source: hc_formulary_frm22.md | edge-42] [Source: hc_formulary_frm22.md | hc_formulary_frm22-e2]\n\n## Evidence Chain\n\n1. **Formulary and Warfarin's tier:** FRM-22 lists Warfarin as a Tier 1 drug, approved for routine inpatient use. [Source: hc_formulary_frm22.md | edge-27] [Source: hc_formulary_frm22.md | hc_formulary_frm22-e0] The SOP corroborates the Tier 1 designation. [Source: hc_sop_anticoagulation.md | edge-8] [Source: hc_sop_anticoagulation.md | hc_sop_anticoagulation-e1]\n2. **Reviewing body:** The PTC reviews FRM-22 every 12 months. [Source: hc_formulary_frm"
+    },
+    {
+     "id": "q7",
+     "hop": 2,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.9090909090909091,
+     "answer_correct": 1.0,
+     "ms": 12981.7,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 10.2,
+      "graph_ms": 0.7,
+      "rerank_ms": 8347.5,
+      "llm_ms": 4617.2
+     },
+     "prompt_tokens": 1567,
+     "completion_tokens": 700,
+     "answer": "## Answer\n\n**Neha Kapoor, Chief Risk Officer, chairs the Risk Committee that receives escalations of CloudPay Ltd's out-of-policy gap.** The evidence labels her a synthetic persona. [Source: grc_vendor_risk.md | grc_vendor_risk-e2]\n\n## Evidence chain\n\n1. **The gap exists and is out of policy.**\n   - VRP-04 requires access revocation within 24 hours, tested by Control AC-310. [Source: grc_vendor_risk.md | grc_vendor_risk-e1]\n   - CloudPay Ltd revoked access after 72 hours in Q3, which is an out-of-policy gap. [Source: grc_vendor_risk.md | grc_vendor_risk-e1]\n   - The knowledge graph records this as CloudPay Ltd VIOLATES VRP-04 and HAS_GAP \"Access revocation after 72 hours in Q3\". [Source: grc_vendor_risk.md | edge-148], [Source: grc_vendor_risk.md | edge-149]\n\n2. **The gap is rated Critical.** CloudPay Ltd is recorded with severity Critical. [Source: grc_vendor_risk.md | edge-138]\n\n3. **Critical out-of-policy gaps are"
+    },
+    {
+     "id": "q8",
+     "hop": 2,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.6,
+     "answer_correct": 0.5,
+     "ms": 9344.4,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 10.6,
+      "graph_ms": 2.1,
+      "rerank_ms": 3810.0,
+      "llm_ms": 5509.1
+     },
+     "prompt_tokens": 1695,
+     "completion_tokens": 700,
+     "answer": "# Advisory Response: Form 26Q and Section 234E Late Fee for Section 194J Deductions\n\n## 1. Return form\n**Form 26Q**, the quarterly TDS return, relates to deductions under **Section 194J**.\n- The Statutory Filing Guidelines FY2024-25 state that Form 26Q quarterly TDS returns relate to deductions under Section 194J [Source: tax_filing_guidelines.md | tax_filing_guidelines-e1].\n- The knowledge graph confirms the link: Form 26Q -[RELATES_TO]-> Section 194J [Source: tax_filing_guidelines.md | edge-110].\n- CBDT Circular 12/2024 also describes Form 26Q as the form for quarterly filing of the TDS return [Source: tax_cbdt_circular_12.md | tax_cbdt_circular_12-e2].\n\n## 2. Fee for delay\nA delay in filing attracts a fee under"
+    },
+    {
+     "id": "q9",
+     "hop": 3,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 1.0,
+     "answer_correct": 0.5,
+     "ms": 13924.7,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 7.0,
+      "graph_ms": 0.4,
+      "rerank_ms": 8850.0,
+      "llm_ms": 5061.8
+     },
+     "prompt_tokens": 1631,
+     "completion_tokens": 700,
+     "answer": "## Answer\n\n**1. Severity of the control**\n- Control **AC-310 (Vendor Offboarding)** tests the VRP-04 offboarding requirement, which is access revocation within 24 hours [Source: grc_vendor_risk.md | grc_vendor_risk-e1] [Source: grc_vendor_risk.md | edge-147].\n- AC-310 carries a severity tier of **Critical** [Source: grc_audit_controls.md | grc_audit_controls-e2].\n- Control owner: Head of Procurement [Source: grc_audit_controls.md | grc_audit_controls-e2].\n\n**2. Committee that reviews Critical gaps**\n- The **Risk Committee** reviews all Critical severity gaps [Source: grc_governance_charter.md | grc_governance_charter-e0] [Source:"
+    },
+    {
+     "id": "q10",
+     "hop": 2,
+     "mode": "graph",
+     "recall": 1.0,
+     "faithfulness": 0.8181818181818182,
+     "answer_correct": 1.0,
+     "ms": 13345.3,
+     "stages": {
+      "guard_ms": 0.1,
+      "retrieval_ms": 9.9,
+      "graph_ms": 0.7,
+      "rerank_ms": 8479.6,
+      "llm_ms": 4848.5
+     },
+     "prompt_tokens": 1647,
+     "completion_tokens": 700,
+     "answer": "# Advisory Response\n\n## 1. Policy prohibiting AI personalised prescribing\n**Policy PRIV-09.**\n- AI systems may summarise approved protocols such as SOP-114. Under Policy PRIV-09, they must not give patient-specific diagnosis or personalised prescribing. [Source: hc_hipaa_manual.md | hc_hipaa_manual-e2]\n- The knowledge graph links PRIV-09 to a \"Personalised prescribing prohibition\" requirement. [Source: hc_hipaa_manual.md | edge-61]\n- It also records that AI systems require PRIV-09. [Source: hc_hipaa_manual.md | edge-58]\n\n## 2. Officer owning breach response\n**The Privacy Officer, Meera Iyer (identified in the corpus as a synthetic persona).**\n- The Privacy Officer owns breach response and reports to the Chief Medical Officer. [Source: hc_hipaa_manual.md | hc_hipaa_manual-e1]\n- The graph confirms that Meera Iyer is linked to Breach Response by an ownership relationship. [Source: hc_hipaa_manual.md | edge-52]\n- It also confirms that she holds the Privacy Officer role. [Source: hc_hipaa_manual.md | edge-54]\n\n## 3. Compliance notes\n- **Redaction:** The evidence contains no pat"
+    }
+   ]
+  }
+ }
+}

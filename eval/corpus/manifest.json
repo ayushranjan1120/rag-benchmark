@@ -1,0 +1,11 @@
+{
+ "hc_sop_anticoagulation.md": {"practice_area": "healthcare", "department": "clinical"},
+ "hc_formulary_frm22.md": {"practice_area": "healthcare", "department": "pharmacy"},
+ "hc_hipaa_manual.md": {"practice_area": "healthcare", "department": "privacy"},
+ "tax_cbdt_circular_12.md": {"practice_area": "tax_kyc", "department": "tax"},
+ "tax_rbi_kyc_directions.md": {"practice_area": "tax_kyc", "department": "compliance"},
+ "tax_filing_guidelines.md": {"practice_area": "tax_kyc", "department": "tax"},
+ "grc_audit_controls.md": {"practice_area": "grc", "department": "audit"},
+ "grc_vendor_risk.md": {"practice_area": "grc", "department": "procurement"},
+ "grc_governance_charter.md": {"practice_area": "grc", "department": "board"}
+}

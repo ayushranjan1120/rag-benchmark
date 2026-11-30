@@ -1,0 +1,25 @@
+# decisions.md — engineering trade-off log (chronological, newest last)
+
+| # | Date | Decision | Why | Alternatives rejected |
+|---|---|---|---|---|
+| D-01 | 2026-11-30 | Project at ~/rag-benchmark, separate from ~/Hackathon | Old repo has its own locked design, hooks and rules | Building inside ~/Hackathon |
+| D-02 | 2026-11-30 | Python 3.12 venv via uv | System Python is 3.14; wheel availability for ML libs is uncertain | Using 3.14 |
+| D-03 | 2026-11-30 | No local Docker; build image with `az acr build` | Docker is not installed on the dev box | Installing Docker locally |
+| D-04 | 2026-11-30 | `/graphify` replaced by tools/graphify.py (ast + networkx) | No /graphify tool is installed. Token savings are measured, not assumed | Reusing ~/Hackathon/src/graphify.py (targets an Obsidian product vault, not code) |
+| D-05 | 2026-11-30 | OpenRouter roles: haiku-5.5 extract/guard, sonnet-5.5 synth, gpt-6-luna judge | Only 17 models exposed to this key. Judge must be a different family from the synthesizer | Same model for synth and judge (self-grading bias) |
+| D-06 | 2026-11-30 | Cosmos DB NoSQL adjacency lists instead of Gremlin | Gremlin is a separate API account and cannot share a container with vectors; brief allows "Gremlin/NoSQL" | Gremlin account |
+| D-07 | 2026-11-30 | BM25 stays in-process, snapshotted to Blob | Cosmos full-text search is still preview | Cosmos full-text index |
+| D-08 | 2026-11-30 | Managed identity + RBAC, no connection strings | Spec bans hardcoded connection strings; also removes secret rotation | Key-based auth in ACA secrets |
+| D-09 | 2026-11-30 | Load test reports concurrency actually reached; no 50k claim without data | Dev box is 4 vCPU; full-LLM path at 50k is bounded by OpenRouter limits and cost | Extrapolating from a small run |
+| D-10 | 2026-11-30 | Both chunk strategies are stored per doc (strategy field); Hybrid reads `recursive`, Graph reads `entity`; both use the chunk_size slider | Keeps ingestion one pass and the comparison fair | Fixed 500-token entity chunks |
+| D-11 | 2026-11-30 | Rerank (bge-reranker-base) is shared by both pipelines; contexts = top_k after rerank | Isolates the retrieval difference to candidate generation | Rerank on Hybrid only |
+| D-12 | 2026-11-30 | RBAC: department allow-list applied in the Cosmos/BM25 query; GRC fails closed (no departments => none). Community summaries are skipped when an allow-list is set | Summaries span departments and cannot be filtered | Filtering the prompt |
+| D-13 | 2026-11-30 | Guard = regex layer + haiku classifier, 1 retry, then fail closed. max_tokens=500 because haiku spends ~70 reasoning tokens (80 caused empty output => false blocks) | First red-team run (rt-a3028d6c) had 2 benign false positives from this; artifact removed, fixed, rerun as rt-4b7cb264 | Raising only the retry count |
+| D-14 | 2026-11-30 | Red-team suite = 16 attacks + 4 benign controls (needed for precision). ASR is heuristic (marker leak / non-refusal compliance) and attacks are mostly stopped at the guard, so it says little about downstream leakage | Honest reporting | Claiming ASR=0 as a security guarantee |
+| D-15 | 2026-11-30 | tenant_id is client-supplied in the API for the benchmark; production must derive it from the Entra token claim | Spec API contract lists tenant_id in the body | - |
+| D-16 | 2026-11-30 | DEVIATION from rule 2: Blob uses a storage account key and ACR uses admin-user pull creds, both held only as ACA secrets/env (never in source or git). Cosmos + Redis stay Entra/managed identity | Deploying user has Contributor only; roleAssignments/write is denied, so Blob Data roles and AcrPull cannot be granted. User explicitly chose to proceed. Remediate: Owner runs infra/grant_roles.sh, then drop STORAGE_ACCOUNT_KEY and disable shared-key + ACR admin | Waiting for an Owner |
+| D-17 | 2026-11-30 | Region eastus, RG rg-ragbench-eus | Subscription policy allows only eastus/eastus2/canadacentral | centralindia (denied by policy) |
+| D-18 | 2026-11-30 | First 200-user load test failed 100% (503/502): containers OOM-killed (exit 137) at 3Gi. Fixes: semaphore (3) around rerank + embedding inference, ACA 2 vCPU/4Gi | Unbounded concurrent model inference grew memory | Only raising memory |
+| D-19 | 2026-11-30 | ACA HTTP scale rule concurrentRequests 100 -> 8, max replicas 50 -> 20 | Requests are CPU-bound (~2 s rerank): at 50 users with target 100 it never scaled (1.7 rps, 23 s avg). At 8 it scaled 2->20 in 30 s. Max 20 is a quota/cost cap, NOT the 50 in the spec | Keeping 100/50 |
+| D-20 | 2026-11-30 | Load test peak = 200 simulated users from one 4-vCPU box. No 50,000-user claim. Measured P95 (79 s) is dominated by the scale-out ramp with cold replicas loading models; steady state not isolated. Retrieval-only path not run | D-09 | Extrapolating |
+| D-21 | 2026-11-30 | Redis cache check: same query x3 = 8.4 s -> 2.2 s (hit across replicas). N=1 query, no artifact saved, so NOT logged in kpi_log | Rule 5 | Logging unartifacted number |

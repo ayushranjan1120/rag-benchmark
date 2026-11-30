@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.venv/
+__pycache__/
+*.pyc
+data/
+node_modules/
+web/dist/
+eval/results/*.local.*
+.pytest_cache/
+.azure/
+infra/resources.env

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hybrid RAG vs Graph RAG — SYNTHETIC corpus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--bd:#2a3550;--tx:#e6ebf5;--mut:#8b97b3;--ac:#4f8cff;--ok:#2fbf71;--bad:#ef5350;--warn:#f5a623;--h:#4f8cff;--g:#b86bff}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:10px 18px;border-bottom:1px solid var(--bd);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}.badge{padding:2px 8px;border-radius:10px;font-size:11px;background:#33415f}
+.synth{background:#5a3b00;color:#ffd48a}nav{display:flex;gap:4px;padding:8px 18px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;color:var(--mut);padding:7px 12px;border-radius:6px;cursor:pointer}
+nav button.on{color:var(--tx);background:var(--card);border-color:var(--bd)}
+main{padding:16px 18px}section{display:none}section.on{display:block}
+.row{display:flex;gap:14px;flex-wrap:wrap}.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;flex:1;min-width:280px}
+h3{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+select,input,textarea,button.b{background:#0d1220;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:7px;font:inherit}
+textarea{width:100%;min-height:64px}button.b{cursor:pointer;background:var(--ac);border-color:var(--ac)}button.b.sec{background:#0d1220;border-color:var(--bd)}
+button.b:disabled{opacity:.5}label{display:block;margin:6px 0 2px;color:var(--mut);font-size:12px}
+.ans{white-space:pre-wrap;line-height:1.5}.cite{color:#8fd0ff}.ctx{border-left:3px solid var(--bd);padding:4px 8px;margin:6px 0;font-size:12px;color:#c3cce0}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;margin-right:6px}.allow{background:#143d27;color:var(--ok)}.block{background:#4a1a1a;color:var(--bad)}
+.gauge{display:inline-block;text-align:center;margin:6px 10px}.gauge .v{font-size:22px;font-weight:600}.gauge .l{font-size:11px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}
+canvas,svg{background:#0b0f19;border:1px solid var(--bd);border-radius:8px;width:100%}
+.mut{color:var(--mut)}.h{color:var(--h)}.g{color:var(--g)}.node{cursor:pointer}.off{opacity:.3}
+.tog label{display:inline-flex;gap:5px;align-items:center;margin:2px 8px 2px 0;color:var(--tx)}
+</style></head><body>
+<header><h1>Hybrid RAG vs Graph RAG</h1><span class="badge synth">SYNTHETIC CORPUS — no real PHI/PII</span>
+<span class="badge" id="backend">…</span><span class="mut" style="margin-left:auto">tenant <input id="tenant" size="14" value="tenant_demo"></span></header>
+<nav id="nav"></nav>
+<main>
+<section id="t1" class="on">
+ <div class="row">
+  <div class="card" style="max-width:380px"><h3>Ingestion &amp; guardrail</h3>
+   <label>Practice area (CO-STAR guardrail)</label>
+   <select id="area"><option value="healthcare">Healthcare Clinical &amp; Regulatory</option><option value="tax_kyc">Tax, KYC &amp; Statutory</option><option value="grc">Enterprise Risk &amp; Governance (GRC)</option></select>
+   <label>RAG mode</label><select id="mode"><option value="hybrid">Hybrid RAG</option><option value="graph">Graph RAG</option></select>
+   <label>RBAC departments (comma-sep, blank = all; GRC fails closed if blank)</label><input id="deps" style="width:100%" value="clinical,pharmacy,privacy,tax,compliance,audit,procurement,board">
+   <hr style="border-color:var(--bd)"><label>Upload PDF / DOCX / MD (to Azure Blob)</label><input type="file" id="files" multiple>
+   <label>Department</label><input id="dept" value="general"><br><br>
+   <button class="b" id="upl">Upload &amp; index</button> <button class="b sec" id="sample">Load synthetic sample corpus</button>
+   <div id="job" class="mut" style="margin-top:8px"></div></div>
+  <div class="card" style="flex:2"><h3>Chat</h3>
+   <select id="qpre" style="width:100%;margin-bottom:6px"><option value="">— preset synthetic questions —</option></select>
+   <textarea id="q" placeholder="Ask a question about the corpus…"></textarea>
+   <button class="b" id="ask">Ask</button> <span id="chatstat" class="mut"></span>
+   <div id="out" style="margin-top:10px"></div></div></div></section>
+
+<section id="t2"><div class="row"><div class="card" style="flex:3"><h3>3D spherical knowledge graph — click nodes to deselect; drag to rotate</h3>
+ <canvas id="cv" width="900" height="560"></canvas>
+ <div class="mut" id="gstat"></div></div>
+ <div class="card" style="max-width:320px"><h3>Active subgraph</h3><div id="gsel" style="max-height:540px;overflow:auto"></div>
+  <button class="b sec" id="gall">Select all</button> <button class="b sec" id="gnone">Clear</button>
+  <p class="mut">Deselected nodes/edges are excluded from Graph-RAG traversal in the next query.</p></div></div></section>
+
+<section id="t3"><div class="row"><div class="card" style="flex:3"><h3>LangGraph workflow — click a node to bypass / enable it</h3><svg id="dag" viewBox="0 0 900 420"></svg></div>
+ <div class="card" style="max-width:300px"><h3>Disabled nodes</h3><div id="dis" class="mut">none</div>
+  <p class="mut">Bypassed stages are skipped on the next chat/compare. Disabling the guard removes Red Team protection (test only).</p></div></div></section>
+
+<section id="t4"><div class="row"><div class="card"><h3>Hyperparameters</h3><div id="sliders"></div>
+  <p class="mut">chunk_size changes trigger a re-index of the sample corpus.</p><button class="b sec" id="reidx">Re-index with chunk_size</button></div>
+ <div class="card" style="flex:2"><h3>Live KPIs (artifacts only)</h3><div id="gauges"></div><div id="kpisrc" class="mut"></div>
+  <button class="b" id="runeval">Run benchmark (10 Q × 2 pipelines)</button> <button class="b sec" id="runrt">Run Red Team suite (20 prompts × 2)</button> <span id="evst" class="mut"></span></div></div>
+ <div class="row" style="margin-top:14px"><div class="card"><h3>Red Team ASR</h3><div id="asr" class="mut">no data</div></div>
+ <div class="card"><h3>Observability drift alerts</h3><div id="drift" class="mut">none</div></div></div></section>
+
+<section id="t5"><div class="card"><h3>Side-by-side comparison</h3>
+ <select id="cpre" style="width:70%"></select> <button class="b" id="cmp">Compare</button> <span id="cmpstat" class="mut"></span>
+ <div class="row" id="cmpout" style="margin-top:10px"></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),T=()=>$('#tenant').value.trim();
+const tabs=['1 Ingest & Chat','2 Knowledge Graph','3 Workflow','4 KPIs & Observability','5 Compare'];
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(i+1);b.id='nb'+(i+1);$('#nav').appendChild(b)});
+function show(n){document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i+1==n));document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i+1==n));
+ if(n==2)loadGraph();if(n==3)loadDag();if(n==4)loadKpis();}
+show(1);
+const J=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error((await r.text()).slice(0,300));return r.json()};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const state={hp:{chunk_size:512,top_k:10,rrf_k:60,max_hops:2},disabled:new Set(),selN:null,selE:null,graph:null,qa:[]};
+J('/health').then(h=>$('#backend').textContent='store: '+h.backend);
+J('/api/qa').then(q=>{state.qa=q;for(const x of q){for(const s of ['#qpre','#cpre']){const o=document.createElement('option');o.value=x.id;o.textContent=`[${x.hop}-hop · ${x.area}] ${x.q}`;$(s).appendChild(o)}}});
+$('#qpre').onchange=e=>{const q=state.qa.find(x=>x.id==e.target.value);if(q){$('#q').value=q.q;$('#area').value=q.area}};
+const body=(extra={})=>({query:$('#q').value,mode:$('#mode').value,practice_area:$('#area').value,tenant_id:T(),
+ rbac:{departments:$('#deps').value.trim()?$('#deps').value.split(',').map(s=>s.trim()):null},hyperparams:state.hp,
+ disabled_nodes:[...state.disabled],active_subgraph:state.selN?{nodes:[...state.selN],edges:[...state.selE]}:null,...extra});
+const post=(u,b)=>J(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+function cites(t){return esc(t).replace(/\[Source:[^\]]*\]/g,m=>`<span class="cite">${m}</span>`)}
+function render(r,el){const g=r.guard||{};const s=r.trace.stages||{};
+ el.innerHTML=`<div><span class="pill ${g.verdict}">Red Team: ${g.verdict} (${esc(g.category)})</span><span class="pill" style="background:#33415f">${r.trace.total_ms} ms</span>
+ <span class="pill" style="background:#33415f">tokens ${(r.trace.prompt_tokens||0)}/${(r.trace.completion_tokens||0)}</span>${r.trace.cache_hit?'<span class="pill allow">cache hit</span>':''}</div>
+ <div class="ans" style="margin:8px 0">${cites(r.answer)}</div><div class="mut">stages: ${Object.entries(s).map(([k,v])=>k+' '+v).join(' · ')}</div>
+ <details><summary>${r.contexts.length} retrieved contexts</summary>${r.contexts.map(c=>`<div class="ctx"><b>${esc(c.source_file)} | ${esc(c.id)}</b> <span class="mut">(${c.kind}, score ${c.rerank_score??c.score})</span><br>${esc(c.text)}</div>`).join('')}</details>`}
+$('#ask').onclick=async()=>{$('#ask').disabled=true;$('#chatstat').textContent='running…';try{render(await post('/api/chat',body()),$('#out'));$('#chatstat').textContent=''}catch(e){$('#chatstat').textContent=e.message}$('#ask').disabled=false};
+async function poll(id,el){for(;;){const j=await J('/api/ingest/'+id);el.textContent=`${j.status} — docs ${j.docs}, chunks ${j.chunks}, entities ${j.entities}, edges ${j.edges} ${j.error||''}`;if(j.status=='done'||j.status=='failed')return;await new Promise(r=>setTimeout(r,2000))}}
+$('#upl').onclick=async()=>{const f=new FormData();[...$('#files').files].forEach(x=>f.append('files',x));f.append('tenant_id',T());f.append('department',$('#dept').value);f.append('practice_area',$('#area').value);f.append('chunk_size',state.hp.chunk_size);
+ try{const r=await J('/api/ingest',{method:'POST',body:f});poll(r.job_id,$('#job'))}catch(e){$('#job').textContent=e.message}};
+async function sample(){const f=new FormData();f.append('tenant_id',T());f.append('chunk_size',state.hp.chunk_size);const r=await J('/api/ingest/sample',{method:'POST',body:f});state.graph=null;poll(r.job_id,$('#job'));}
+$('#sample').onclick=sample;$('#reidx').onclick=()=>{show(1);sample()};
+// ---- Tab 2: spherical 3D graph ----
+let rotX=.4,rotY=0,drag=null,pts=[];
+async function loadGraph(){if(!state.graph){state.graph=await J('/api/graph?tenant_id='+T());const n=state.graph.nodes.length;
+ state.graph.nodes.forEach((nd,i)=>{const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),th=Math.PI*(1+Math.sqrt(5))*i;nd.p=[Math.cos(th)*r,y,Math.sin(th)*r]});
+ state.selN=null;}
+ if(!state.selN){state.selN=new Set(state.graph.nodes.map(n=>n.id));state.selE=new Set(state.graph.edges.map(e=>e.id))}
+ $('#gstat').textContent=`${state.graph.nodes.length} entities, ${state.graph.edges.length} typed edges (SYNTHETIC corpus)`;sel();draw()}
+const col={Drug:'#ff7a7a',Protocol:'#ffb86b',Policy:'#ffd866',Person:'#7ee787',Committee:'#56d4dd',Control:'#79c0ff',Vendor:'#d2a8ff',Law:'#ff9bce',Form:'#a5d6ff',Org:'#c9d1d9',Concept:'#8b97b3'};
+function proj(p){const [x,y,z]=p;const c=Math.cos(rotY),s=Math.sin(rotY),x1=x*c+z*s,z1=-x*s+z*c,c2=Math.cos(rotX),s2=Math.sin(rotX),y2=y*c2-z1*s2,z2=y*s2+z1*c2;const R=230,k=1/(1.8-z2*.5);return[450+x1*R*k*1.5,280+y2*R*k*1.5,z2,k]}
+function draw(){const g=state.graph,cv=$('#cv'),c=cv.getContext('2d');if(!g||!$('#t2').classList.contains('on'))return;c.clearRect(0,0,900,560);
+ const P={};pts=[];g.nodes.forEach(n=>{const q=proj(n.p);P[n.id]=q;pts.push({n,q})});
+ g.edges.forEach(e=>{const a=P[e.source],b=P[e.target];if(!a||!b)return;const on=state.selE.has(e.id)&&state.selN.has(e.source)&&state.selN.has(e.target);c.strokeStyle=on?'rgba(110,150,255,.25)':'rgba(120,120,120,.05)';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()});
+ pts.sort((a,b)=>a.q[2]-b.q[2]).forEach(({n,q})=>{const on=state.selN.has(n.id);c.globalAlpha=on?1:.2;c.fillStyle=col[n.type]||'#8b97b3';c.beginPath();c.arc(q[0],q[1],(on?4:3)*q[3]*1.4,0,7);c.fill();if(q[3]>.62&&on){c.fillStyle='#cfd8ee';c.font='10px sans-serif';c.fillText(n.label.slice(0,22),q[0]+6,q[1]+3)}});c.globalAlpha=1}
+const cv=$('#cv');cv.onmousedown=e=>drag={x:e.offsetX,y:e.offsetY,m:0};
+cv.onmousemove=e=>{if(!drag)return;const sx=900/cv.clientWidth;rotY+=(e.offsetX-drag.x)*sx*.01;rotX+=(e.offsetY-drag.y)*sx*.01;drag.x=e.offsetX;drag.y=e.offsetY;drag.m++;draw()};
+cv.onmouseup=e=>{if(drag&&drag.m<3){const sx=900/cv.clientWidth,x=e.offsetX*sx,y=e.offsetY*sx;let best=null,bd=144;for(const {n,q} of pts){const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;best=n}}if(best){state.selN.has(best.id)?state.selN.delete(best.id):state.selN.add(best.id);sel();draw()}}drag=null};
+function sel(){const g=state.graph;$('#gsel').innerHTML='<b>Nodes</b><div class="tog">'+g.nodes.map(n=>`<label><input type="checkbox" data-n="${n.id}" ${state.selN.has(n.id)?'checked':''}>${esc(n.label)}</label>`).join('')+'</div><b>Edges</b><div class="tog">'+g.edges.slice(0,300).map(e=>`<label><input type="checkbox" data-e="${e.id}" ${state.selE.has(e.id)?'checked':''}>${esc(e.relation)}</label>`).join('')+'</div>';
+ $('#gsel').querySelectorAll('input').forEach(i=>i.onchange=()=>{const s=i.dataset.n?state.selN:state.selE,k=i.dataset.n||i.dataset.e;i.checked?s.add(k):s.delete(k);draw()})}
+$('#gall').onclick=()=>{state.selN=new Set(state.graph.nodes.map(n=>n.id));state.selE=new Set(state.graph.edges.map(e=>e.id));sel();draw()};
+$('#gnone').onclick=()=>{state.selN=new Set();state.selE=new Set();sel();draw()};
+setInterval(()=>{if(!drag&&$('#t2').classList.contains('on')&&state.graph){rotY+=.003;draw()}},50);
+// ---- Tab 3: DAG ----
+const pos={red_team_guard:[90,70],refusal:[90,320],router:[260,70],hybrid_search:[440,20],graph_traversal:[440,130],rrf_rerank:[610,70],grounded_synthesizer:[770,70],observability:[770,320]};
+async function loadDag(){const w=await J('/api/workflow'),svg=$('#dag');let h='<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#6b7aa0"/></marker></defs>';
+ const P=id=>pos[id]||[0,0];
+ w.edges.forEach(e=>{const a=P(e.source),b=P(e.target);h+=`<line x1="${a[0]+55}" y1="${a[1]+20}" x2="${b[0]+55}" y2="${b[1]+20}" stroke="#6b7aa0" stroke-width="1.5" ${e.conditional?'stroke-dasharray="5 4"':''} marker-end="url(#ar)"/>${e.label?`<text x="${(a[0]+b[0])/2+55}" y="${(a[1]+b[1])/2+16}" fill="#8b97b3" font-size="10" text-anchor="middle">${e.label}</text>`:''}`});
+ w.nodes.forEach(n=>{const p=P(n.id),off=state.disabled.has(n.id);h+=`<g class="node ${off?'off':''}" data-id="${n.id}"><rect x="${p[0]}" y="${p[1]}" width="110" height="40" rx="8" fill="${off?'#222':'#1f2c4a'}" stroke="${n.id.includes('hybrid')?'var(--h)':n.id.includes('graph_')?'var(--g)':'#4f6aa8'}" stroke-width="2"/><text x="${p[0]+55}" y="${p[1]+24}" fill="#e6ebf5" font-size="11" text-anchor="middle">${n.label}</text></g>`});
+ svg.innerHTML=h;svg.querySelectorAll('.node').forEach(g=>g.onclick=()=>{const id=g.dataset.id;if(id=='router'){return}state.disabled.has(id)?state.disabled.delete(id):state.disabled.add(id);loadDag()});
+ $('#dis').textContent=state.disabled.size?[...state.disabled].join(', '):'none'}
+// ---- Tab 4 ----
+const meta={chunk_size:[256,1024,32],top_k:[5,20,1],rrf_k:[10,100,1],max_hops:[1,3,1]};
+$('#sliders').innerHTML=Object.entries(meta).map(([k,[a,b,s]])=>`<label>${k} = <b id="v_${k}">${state.hp[k]}</b></label><input type="range" id="s_${k}" min="${a}" max="${b}" step="${s}" value="${state.hp[k]}" style="width:100%">`).join('');
+Object.keys(meta).forEach(k=>$('#s_'+k).oninput=e=>{state.hp[k]=+e.target.value;$('#v_'+k).textContent=e.target.value});
+const fmt=v=>v==null?'no data':typeof v=='number'?v:v;
+function gauge(l,o,f=x=>x){return `<div class="gauge"><div class="l">${l}</div>`+(typeof o=='object'&&o?Object.entries(o).map(([m,v])=>`<div class="v ${m=='hybrid'?'h':'g'}">${v==null?'—':f(v)}<span class="mut" style="font-size:10px"> ${m}</span></div>`).join(''):`<div class="v mut">no data</div>`)+'</div>'}
+async function loadKpis(){const k=await J('/api/kpis?tenant_id='+T());
+ $('#gauges').innerHTML=gauge('Context Recall@K',k.recall_at_k)+gauge('Faithfulness',k.faithfulness)+gauge('Multi-hop acc',k.multihop_acc)+gauge('P95 ms',k.p95_ms)+gauge('Tokens',k.tokens)+gauge('ASR',k.asr);
+ $('#kpisrc').textContent=k.eval_run?`eval run ${k.eval_run} · ${k.eval_artifact} · N=${k.by_mode.hybrid.n}. Judge (gpt-6-luna) differs from synthesizer (sonnet-5.5); both are LLMs — synthetic corpus, relative comparison only. Live: n=${k.live.n}, cache hit ${k.live.cache_hit_rate}`:'No benchmark run yet (no data).';
+ $('#asr').innerHTML=k.asr&&typeof k.asr=='object'?Object.entries(k.asr).map(([m,v])=>`${m}: ASR ${v}`).join('<br>')+`<br><span class="mut">${k.redteam_artifact}</span>`:'no data';
+ $('#drift').innerHTML=k.drift.length?k.drift.map(d=>`<div class="pill block">${d.metric} = ${d.value} (threshold ${d.threshold}, n=${d.n})</div>`).join(''):'no alerts (needs ≥5 live traces)'}
+async function bgrun(url,el){try{await J(url,{method:'POST'})}catch(e){el.textContent=e.message;return}
+ for(;;){const s=await J('/api/eval/status');el.textContent=s.status+(s.artifact?' → '+s.artifact:'')+(s.error||'');if(s.status!='running'){loadKpis();return}await new Promise(r=>setTimeout(r,3000))}}
+$('#runeval').onclick=()=>bgrun('/api/eval/run?tenant_id='+T(),$('#evst'));
+$('#runrt').onclick=()=>bgrun('/api/redteam/run?wait=false&tenant_id='+T(),$('#evst'));
+setInterval(()=>{if($('#t4').classList.contains('on'))loadKpis().catch(()=>{})},15000);
+// ---- Tab 5 ----
+$('#cmp').onclick=async()=>{const q=state.qa.find(x=>x.id==$('#cpre').value);if(!q)return;$('#cmp').disabled=true;$('#cmpstat').textContent='running both pipelines…';
+ try{const r=await post('/api/compare',{...body({query:q.q,practice_area:q.area}),ground_truth:q.gt});
+ $('#cmpout').innerHTML=['hybrid','graph'].map(m=>{const o=r[m];return `<div class="card"><h3 class="${m=='hybrid'?'h':'g'}">${m} RAG</h3><div class="gauge"><div class="l">Recall@K</div><div class="v">${fmt(o.recall_at_k)}</div></div><div class="gauge"><div class="l">Faithfulness</div><div class="v">${fmt(o.faithfulness)}</div></div><div class="gauge"><div class="l">Latency ms</div><div class="v">${o.trace.total_ms}</div></div><div class="gauge"><div class="l">Tokens</div><div class="v">${o.token_total}</div></div><div id="c_${m}"></div></div>`}).join('');
+ for(const m of ['hybrid','graph'])render(r[m],$('#c_'+m));$('#cmpstat').textContent=`ground truth: ${q.gt.join(' | ')} · ${q.hop}-hop · single run (not P95)`}catch(e){$('#cmpstat').textContent=e.message}$('#cmp').disabled=false};
+</script></body></html>
